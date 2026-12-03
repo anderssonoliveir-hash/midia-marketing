@@ -10,16 +10,9 @@ jobs:
         run: |
           mkdir -p saida
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-          while read cat id; do
-            [ -z "$id" ] && continue
-            html=$(curl -sL -A "$UA" "https://unsplash.com/photos/$id")
-            og=$(echo "$html" | grep -o '<meta property="og:image" content="[^"]*"' | head -1 | sed 's/.*content="//; s/"$//; s/&amp;/\&/g')
-            nome=$(echo "$html" | grep -o '<meta name="twitter:title" content="[^"]*"' | head -1 | sed 's/.*content="//; s/"$//')
-            livre=$(echo "$html" | grep -c 'Unsplash License' || true)
-            plus=$(echo "$html" | grep -c 'Unsplash+ License' || true)
-            base=${og%%\?*}
-            echo "$cat|$id|$livre|$plus|$nome|$base" >> saida/lista.txt
-            [ -n "$base" ] && curl -sL "$base?fm=jpg&q=88&w=2600" -o "saida/${cat}_${id}.jpg"
+          while read cat id foto; do
+            [ -z "$foto" ] && continue
+            curl -sfL "https://images.unsplash.com/$foto?fm=jpg&q=90&w=3000" -o "saida/${cat}_${id}.jpg" || echo "falhou $id"
           done < ids.txt
           curl -sL -A "$UA" "https://images.pexels.com/photos/6731907/pexels-photo-6731907.jpeg?auto=compress&cs=tinysrgb&w=4000" -o saida/aperto_6731907.jpg
           ls -la saida; cat saida/lista.txt
