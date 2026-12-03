@@ -1,0 +1,15 @@
+@font-face{font-family:P;src:url(/usr/share/fonts/truetype/google-fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:P;src:url(/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:E;src:url(/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:P,E,sans-serif;position:relative;background:#0E1A20;color:#fff}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 100% 0%,rgba(2,189,109,.32),transparent 65%),radial-gradient(800px 600px at 0% 100%,rgba(2,189,109,.18),transparent 65%)}
+.logo{position:absolute;top:250px;left:80px;height:84px}
+.h{font-weight:700;letter-spacing:-2px;line-height:1.02}
+.g{color:#02BD6D}
+.p{font-size:40px;line-height:1.35;color:#d6e6df}
+.p b{color:#fff}
+.link{position:absolute;left:50%;transform:translateX(-50%);bottom:260px;background:#02BD6D;color:#0E1A20;font-weight:700;font-size:40px;letter-spacing:1px;padding:22px 48px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 40px rgba(2,189,109,.35)}
+.abs{position:absolute;left:80px;right:80px}
