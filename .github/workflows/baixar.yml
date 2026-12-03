@@ -15,7 +15,7 @@ jobs:
             curl -sfL "https://images.unsplash.com/$foto?fm=jpg&q=90&w=3000" -o "saida/${cat}_${id}.jpg" || echo "falhou $id"
           done < ids.txt
           curl -sL -A "$UA" "https://images.pexels.com/photos/6731907/pexels-photo-6731907.jpeg?auto=compress&cs=tinysrgb&w=4000" -o saida/aperto_6731907.jpg
-          ls -la saida; cat saida/lista.txt
+          ls -la saida
       - name: Guardar
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
