@@ -9,11 +9,10 @@ jobs:
       - name: Baixar
         run: |
           mkdir -p saida
-          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-          for id in 6421580 2601274 36729753 6127568 6731907; do
-            curl -sfL -A "$UA" "https://images.pexels.com/photos/$id/pexels-photo-$id.jpeg" -o "saida/orig_px_$id.jpg" || echo "falhou $id"
+          for par in natal_X5sIMYKyxW8:photo-1770989368927-9f3413025e25 natal_qS5ANO38DRU:photo-1771556303021-cb93c21d0847 natal_VFK6utyCkXg:photo-1766692653150-4cc9bc6df964 est_kk4J92iaSBk:photo-1753164597612-5e71b83fda91 est_FHAFv0iTHh8:photo-1734709138294-f4bd4566e5fe est_ecBfeYnqrGM:photo-1659355750585-91f409e492eb; do
+            n=${par%%:*}; f=${par#*:}
+            curl -sfL "https://images.unsplash.com/$f?fm=jpg&q=92&w=4000" -o "saida/$n.jpg" || echo "falhou $n"
           done
-          curl -sfL "https://images.unsplash.com/photo-1748640858029-53c840ef5a1b?fm=jpg&q=92&w=4000" -o saida/orig_un_1rW3RIxLu7E.jpg
           ls -la saida
       - name: Guardar
         run: |
